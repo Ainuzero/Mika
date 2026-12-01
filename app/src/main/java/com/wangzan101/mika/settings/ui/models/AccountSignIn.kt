@@ -51,22 +51,20 @@ import com.wangzan101.mika.ui.openInBrowser
 enum class SignInKind(val account: AccountProvider?, val label: String, val tag: String) {
     ChatGpt(null, "ChatGPT", "chatgpt"),
     Xai(AccountProvider.Xai, "xAI / Grok", "xai"),
-    OpenRouter(AccountProvider.OpenRouter, "OpenRouter", "openrouter"),
-    Gemini(null, "Google Gemini", "gemini");
+    OpenRouter(AccountProvider.OpenRouter, "OpenRouter", "openrouter");
 
     /** 「改用 API Key」时选的预设;ChatGPT 没有这一项。 */
     val keyPreset: String? get() = when (this) {
         ChatGpt -> null
         Xai -> "xAI"
         OpenRouter -> "OpenRouter"
-        Gemini -> "Google"
-        else -> null
     }
 
     companion object {
         fun of(account: AccountProvider): SignInKind = entries.first { it.account == account }
     }
 }
+
 
 /** 这一家在账号登录里的样子:已登录的服务商 id(没有或已退出为 null)、正在登录、失败的原因。 */
 internal fun ModelSetupUi.signInState(kind: SignInKind): Triple<String?, Boolean, String?> = when (kind) {
