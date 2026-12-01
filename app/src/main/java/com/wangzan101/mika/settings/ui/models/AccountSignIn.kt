@@ -52,13 +52,15 @@ enum class SignInKind(val account: AccountProvider?, val label: String, val tag:
     ChatGpt(null, "ChatGPT", "chatgpt"),
     Xai(AccountProvider.Xai, "xAI / Grok", "xai"),
     OpenRouter(AccountProvider.OpenRouter, "OpenRouter", "openrouter"),
-Gemini(AccountProvider.Gemini, "Google Gemini", "gemini");
+    Gemini(null, "Google Gemini", "gemini");
 
     /** 「改用 API Key」时选的预设;ChatGPT 没有这一项。 */
     val keyPreset: String? get() = when (this) {
         ChatGpt -> null
         Xai -> "xAI"
         OpenRouter -> "OpenRouter"
+        Gemini -> "Google"
+        else -> null
     }
 
     companion object {
